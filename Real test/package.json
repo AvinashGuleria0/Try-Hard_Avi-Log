@@ -1,0 +1,26 @@
+{
+  "name": "avilog-real-test",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "ssr": "bun run ssr-check.jsx",
+    "check": "vite build && bun run ssr-check.jsx",
+    "avi": "avilog --ui -- bun run check",
+    "avi:watch": "avilog watch -- bun run dev"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "avilog": "0.1.2",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.0.0"
+  }
+}

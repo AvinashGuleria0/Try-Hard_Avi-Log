@@ -37,7 +37,12 @@ export function normalizeForDedup(line: string): string {
 function inferLogLevel(line: string): LogLevel {
   const upper = line.toUpperCase();
   if (/\b(FATAL|PANIC|CRITICAL|OOMKILLED|SIGSEGV)\b/.test(upper)) return "FATAL";
-  if (/\b(ERROR|ERR!|EXCEPTION|TRACEBACK|UNHANDLED)\b/.test(upper) || /Error:/.test(line)) return "ERROR";
+  if (
+    /\b(ERROR|ERR!|EXCEPTION|TRACEBACK|UNHANDLED)\b/.test(upper) ||
+    /(?:Error:|Could not resolve|Failed to resolve|Build failed)/i.test(line)
+  ) {
+    return "ERROR";
+  }
   if (/\bWARN(?:ING)?\b/.test(upper)) return "WARN";
   return "INFO";
 }

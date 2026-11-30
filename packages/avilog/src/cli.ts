@@ -16,6 +16,30 @@ import type { CliOptions, PromptTarget } from "./types/core.js";
 
 const VALID_TARGETS = new Set<PromptTarget>(["cursor", "claude", "gemini", "issue", "raw"]);
 
+function loadDotEnv(cwd: string = process.cwd()): void {
+  const envPath = join(cwd, ".env");
+  if (!existsSync(envPath)) return;
+  try {
+    const raw = readFileSync(envPath, "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq <= 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      let val = trimmed.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (!process.env[key]) {
+        process.env[key] = val;
+      }
+    }
+  } catch {
+    // Ignore unreadable .env
+  }
+}
+
 export function formatHelp(): string {
   return [
     `avilog v${AVILOG_VERSION} — Deterministic log compactor & AI fix prompt engine`,
@@ -215,6 +239,7 @@ async function runWrapCommand(command: string[]): Promise<{ exitCode: number; ca
 }
 
 export async function runCli(argv: string[], options?: { interactive?: boolean }): Promise<number> {
+  loadDotEnv();
   const interactive = options?.interactive ?? true;
   const opts = parseCliArgs(argv);
 
