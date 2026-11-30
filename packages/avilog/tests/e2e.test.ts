@@ -43,6 +43,7 @@ describe("CLI, modes, SDK, and E2E pipeline", () => {
       const first = await runDiagnosisPipeline({
         text: "TypeError: Cannot read properties of undefined (reading 'id')\n    at getUser (src/user.ts:10:5)",
         target: "gemini",
+        offline: true,
         copyClipboard: false,
         avilogDir: tempKb
       });
@@ -52,6 +53,7 @@ describe("CLI, modes, SDK, and E2E pipeline", () => {
       const second = await runDiagnosisPipeline({
         text: "TypeError: Cannot read properties of undefined (reading 'id')\n    at getUser (src/user.ts:10:5)",
         target: "gemini",
+        offline: true,
         copyClipboard: false,
         avilogDir: tempKb
       });
@@ -67,6 +69,7 @@ describe("CLI, modes, SDK, and E2E pipeline", () => {
       const out = await runDiagnosisPipeline({
         text: "Error: ECONNREFUSED 127.0.0.1:5432\n    at connect (src/db.ts:8:3)",
         target: "issue",
+        offline: true,
         copyClipboard: false,
         avilogDir: tempKb
       });

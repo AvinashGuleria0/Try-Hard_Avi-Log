@@ -1,10 +1,10 @@
 {
   "name": "avilog",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Deterministic log compaction, root-cause pinpointing, and context-aware AI fix prompt engine",
   "type": "module",
   "bin": {
-    "avilog": "./dist/cli.js"
+    "avilog": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -31,5 +31,8 @@
     "compactor",
     "bun"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "avilog": "^0.1.2"
+  }
 }

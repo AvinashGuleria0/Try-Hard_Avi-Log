@@ -24,6 +24,7 @@ const MIME_TYPES: Record<string, string> = {
 function getUiDistDir(): string {
   const here = dirname(fileURLToPath(import.meta.url));
   const candidates = [
+    resolve(here, "./ui"),
     resolve(here, "../ui"),
     resolve(here, "../../dist/ui")
   ];

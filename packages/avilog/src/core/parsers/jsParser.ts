@@ -3,8 +3,9 @@ import { normalizeFramePath, type RuntimeParser } from "./types.js";
 
 const JS_FRAME_WITH_FN = /^\s*at\s+(?:async\s+)?(.+?)\s+\((.+?):(\d+):(\d+)\)\s*$/;
 const JS_FRAME_BARE = /^\s*at\s+(?:async\s+)?(.+?):(\d+):(\d+)\s*$/;
+const VITE_FILE_LINE_RE = /^\s*(?:file|File):\s+(.+?)(?::(\d+):(\d+))?\s*$/;
 const JS_HEADER_RE =
-  /^(?:[A-Z][a-zA-Z0-9_]*(?:Error|Exception)|PrismaClient\w*Error|UnhandledPromiseRejection|Error:|⨯\s+|\[ERROR\]|FATAL)/;
+  /^(?:[A-Z][a-zA-Z0-9_]*(?:Error|Exception)|PrismaClient\w*Error|UnhandledPromiseRejection|Error:|error:|⨯\s+|\[vite\]:|\[ERROR\]|FATAL|Could not resolve |Failed to resolve import )/;
 
 function isJsUserLand(normalizedFile: string): boolean {
   if (!normalizedFile) return false;
@@ -69,6 +70,19 @@ export const jsParser: RuntimeParser = {
         file,
         line: Number(lineStr),
         column: Number(colStr),
+        isUserLand: isJsUserLand(file),
+        rawLine: line
+      };
+    }
+
+    const viteFile = VITE_FILE_LINE_RE.exec(line);
+    if (viteFile) {
+      const [, rawFile, lineStr, colStr] = viteFile;
+      const file = normalizeFramePath(rawFile ?? "");
+      return {
+        file,
+        line: lineStr ? Number(lineStr) : 1,
+        column: colStr ? Number(colStr) : undefined,
         isUserLand: isJsUserLand(file),
         rawLine: line
       };

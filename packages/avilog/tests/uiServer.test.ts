@@ -11,6 +11,7 @@ describe("local web inspector server", () => {
     const out = await runDiagnosisPipeline({
       text: "TypeError: Cannot read properties of undefined (reading 'id')\n    at getUser (src/user.ts:10:5)",
       target: "cursor",
+      offline: true,
       copyClipboard: false,
       avilogDir: tempKb
     });

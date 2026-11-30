@@ -4,7 +4,7 @@ import { formatHelp, runCli } from "../src/cli.js";
 
 describe("avilog Milestone 1 scaffold", () => {
   test("exports version and attachAvilog", () => {
-    expect(AVILOG_VERSION).toBe("0.1.0");
+    expect(AVILOG_VERSION).toBe("0.1.1");
     expect(typeof attachAvilog).toBe("function");
   });
 

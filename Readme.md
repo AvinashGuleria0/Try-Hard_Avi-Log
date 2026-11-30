@@ -139,7 +139,7 @@ try {
 | `AVILOG_OLLAMA_URL` | Custom Ollama endpoint (default: `http://localhost:11434/api/chat`) |
 | `AVILOG_OLLAMA_MODEL` | Ollama model name (default: `qwen2.5-coder:3b`) |
 | `GEMINI_API_KEY` | Enables Google Gemini cloud diagnosis (`AVILOG_GEMINI_MODEL`, default `gemini-2.5-flash`) |
-| `GROQ_API_KEY` | Enables Groq cloud diagnosis (`AVILOG_GROQ_MODEL`, default `llama-3.3-70b-versatile`) |
+| `GROQ_API_KEY` | Enables Groq cloud diagnosis (`AVILOG_GROQ_MODEL`, default `openai/gpt-oss-120b`) |
 | `OPENAI_API_KEY` | Enables OpenAI cloud diagnosis (`AVILOG_OPENAI_MODEL`, default `gpt-4o-mini`) |
 | `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_EVENT_PATH` | Used by `avilog ci` to post/update PR diagnosis comments |
 

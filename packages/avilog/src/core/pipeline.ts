@@ -11,6 +11,7 @@ export interface PipelineInput {
   stream?: ReadableStream<Uint8Array>;
   target?: PromptTarget;
   localOnly?: boolean;
+  offline?: boolean;
   fresh?: boolean;
   copyClipboard?: boolean;
   cwd?: string;
@@ -60,7 +61,8 @@ export async function runDiagnosisPipeline(input: PipelineInput): Promise<Pipeli
       contexts: scrubbedContexts,
       redactionMap,
       target,
-      localOnly: input.localOnly
+      localOnly: input.localOnly,
+      offline: input.offline
     });
 
     await store.save(compacted, diagnosis);

@@ -16,6 +16,7 @@ export interface RouterOptions {
   redactionMap: RedactionMap;
   target: PromptTarget;
   localOnly?: boolean;
+  offline?: boolean;
 }
 
 async function callOllama(system: string, user: string): Promise<Omit<DiagnosisResult, "targetPrompt"> | null> {
@@ -89,7 +90,7 @@ async function callGemini(
   system: string,
   user: string
 ): Promise<Omit<DiagnosisResult, "targetPrompt"> | null> {
-  const model = process.env.AVILOG_GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.AVILOG_GEMINI_MODEL || "gemini-4-hydrogen";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const start = performance.now();
 
@@ -136,12 +137,14 @@ function restoreDiagnosisTokens(
 }
 
 export async function diagnoseWithRouter(options: RouterOptions): Promise<DiagnosisResult> {
-  const { compacted, contexts, redactionMap, target, localOnly = false } = options;
+  const { compacted, contexts, redactionMap, target, localOnly = false, offline = false } = options;
   const { system, user } = buildAiDiagnosisMessages(compacted, contexts);
 
   let aiResult: Omit<DiagnosisResult, "targetPrompt"> | null = null;
 
-  if (localOnly || process.env.AVILOG_MODE === "local") {
+  if (offline) {
+    aiResult = null;
+  } else if (localOnly || process.env.AVILOG_MODE === "local") {
     aiResult = await callOllama(system, user);
   } else {
     if (process.env.GEMINI_API_KEY) {
@@ -150,7 +153,7 @@ export async function diagnoseWithRouter(options: RouterOptions): Promise<Diagno
       aiResult = await callOpenAiCompatible(
         "https://api.groq.com/openai/v1/chat/completions",
         process.env.GROQ_API_KEY,
-        process.env.AVILOG_GROQ_MODEL || "llama-3.3-70b-versatile",
+        process.env.AVILOG_GROQ_MODEL || "openai/gpt-oss-120b",
         system,
         user
       );

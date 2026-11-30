@@ -10,7 +10,7 @@ export { generateTargetPrompt, copyToClipboard } from "./core/promptGen.js";
 export { applyPatch, undoLastPatch, validateUnifiedDiff } from "./core/patcher.js";
 export { runDiagnosisPipeline, type PipelineOutput } from "./core/pipeline.js";
 
-export const AVILOG_VERSION = "0.1.0";
+export const AVILOG_VERSION = "0.1.1";
 
 export interface AttachAvilogOptions {
   target?: PromptTarget;
